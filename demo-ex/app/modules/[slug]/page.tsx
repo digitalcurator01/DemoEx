@@ -23,29 +23,31 @@ export default async function ModulePage({
   const isModule1 = slug === "module-1";
 
   return (
-    <article className="py-16">
-      <p className="text-sm uppercase tracking-wider text-muted">Модуль</p>
-      <h1 className="mt-2 max-w-3xl text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+    <article className="py-20">
+      <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+        Модуль
+      </p>
+      <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
         {module.title}
       </h1>
-      <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+      <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">
         {module.description}
       </p>
 
-      <div className="mt-16 space-y-16">
+      <div className="mt-20 space-y-24">
         {isModule1
           ? module1Theory.map((section) => (
               <section key={section.heading}>
-                <h2 className="text-lg font-medium text-foreground">
+                <h2 className="border-b border-border pb-3 text-2xl font-bold tracking-tight text-foreground">
                   {section.heading}
                 </h2>
-                <div className="mt-4 space-y-4">
+                <div className="mt-6 space-y-5">
                   {section.blocks.map((block: ContentBlock, i) => {
                     if (block.type === "text") {
                       return (
                         <p
                           key={i}
-                          className="max-w-3xl text-base leading-relaxed text-foreground"
+                          className="max-w-3xl text-lg leading-relaxed text-foreground"
                         >
                           {block.value}
                         </p>
@@ -55,7 +57,7 @@ export default async function ModulePage({
                       return (
                         <div
                           key={i}
-                          className="max-w-3xl border-l-2 border-foreground pl-4 text-sm leading-relaxed text-muted"
+                          className="max-w-3xl border-l-4 border-accent bg-accent-soft px-6 py-4 text-base leading-relaxed text-accent"
                         >
                           {block.value}
                         </div>
@@ -65,7 +67,7 @@ export default async function ModulePage({
                       return (
                         <pre
                           key={i}
-                          className="max-w-3xl overflow-x-auto border border-border bg-surface p-4 text-sm leading-relaxed text-foreground"
+                          className="max-w-4xl overflow-x-auto border-l-4 border-accent bg-[#0f1a24] p-6 text-sm leading-relaxed text-[#e8eef3]"
                         >
                           <code className="font-mono">{block.value}</code>
                         </pre>
@@ -77,13 +79,13 @@ export default async function ModulePage({
                           key={i}
                           href={block.href}
                           download
-                          className="block max-w-3xl border border-border p-4 transition-colors hover:border-foreground"
+                          className="block max-w-3xl border border-accent bg-accent-soft p-5 hover:bg-accent hover:text-white"
                         >
-                          <span className="text-sm font-medium text-foreground underline underline-offset-4">
+                          <span className="text-base font-semibold">
                             {block.label}
                           </span>
                           {block.description && (
-                            <span className="mt-1 block text-sm leading-relaxed text-muted">
+                            <span className="mt-1 block text-sm leading-relaxed opacity-90">
                               {block.description}
                             </span>
                           )}
@@ -119,10 +121,10 @@ export default async function ModulePage({
             ))
           : module.sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="text-lg font-medium text-foreground">
+                <h2 className="border-b border-border pb-3 text-2xl font-bold tracking-tight text-foreground">
                   {section.heading}
                 </h2>
-                <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground">
+                <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground">
                   {section.content}
                 </p>
               </section>

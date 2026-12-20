@@ -29,9 +29,6 @@ export default function TaskBlock({
 
   function check() {
     const user = normalize(code);
-    const correct = normalize(solution);
-    // Проверяем по набору ключевых фрагментов, а не строгим равенством,
-    // чтобы допускать разный порядок полей и пробелы.
     const required = [
       "create table",
       "order_items",
@@ -49,9 +46,11 @@ export default function TaskBlock({
   }
 
   return (
-    <div className="max-w-3xl border border-border p-6">
-      <p className="text-base font-medium text-foreground">{title}</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
+    <div className="max-w-3xl border border-border p-8">
+      <p className="text-lg font-semibold text-foreground">{title}</p>
+      <p className="mt-3 text-base leading-relaxed text-muted">
+        {description}
+      </p>
 
       <textarea
         value={code}
@@ -61,21 +60,21 @@ export default function TaskBlock({
         }}
         spellCheck={false}
         rows={10}
-        className="mt-4 w-full resize-y border border-border bg-background p-4 font-mono text-sm leading-relaxed text-foreground outline-none focus:border-foreground"
+        className="mt-5 w-full resize-y border border-border bg-[#0f1a24] p-5 font-mono text-sm leading-relaxed text-[#e8eef3] outline-none focus:border-accent"
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-6 text-sm">
+      <div className="mt-5 flex flex-wrap items-center gap-6 text-base">
         <button
           type="button"
           onClick={check}
-          className="border border-foreground px-4 py-2 text-foreground transition-colors hover:bg-surface"
+          className="bg-accent px-6 py-3 text-sm font-medium text-white hover:bg-foreground"
         >
           Проверить
         </button>
         <button
           type="button"
           onClick={() => setShowSolution((v) => !v)}
-          className="text-foreground underline underline-offset-4 transition-colors hover:text-muted"
+          className="text-sm font-medium text-accent underline underline-offset-4 hover:text-foreground"
         >
           {showSolution ? "Скрыть решение" : "Показать решение"}
         </button>
@@ -83,8 +82,8 @@ export default function TaskBlock({
 
       {checked && (
         <div
-          className={`mt-4 border-l-2 pl-4 text-sm leading-relaxed ${
-            isCorrect ? "border-foreground text-foreground" : "border-foreground text-muted"
+          className={`mt-5 border-l-4 pl-4 text-base leading-relaxed ${
+            isCorrect ? "border-accent text-accent" : "border-danger text-danger"
           }`}
         >
           {isCorrect
@@ -94,7 +93,7 @@ export default function TaskBlock({
       )}
 
       {showSolution && (
-        <pre className="mt-4 overflow-x-auto border border-border bg-surface p-4 text-sm leading-relaxed text-foreground">
+        <pre className="mt-5 overflow-x-auto border-l-4 border-accent bg-[#0f1a24] p-5 text-sm leading-relaxed text-[#e8eef3]">
           <code className="font-mono">{solution}</code>
         </pre>
       )}
